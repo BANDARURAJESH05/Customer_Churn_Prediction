@@ -5,7 +5,7 @@ A machine learning web application that predicts whether a telecom customer is l
 | | |
 |---|---|
 | **Live demo** | [Open the app](YOUR_RENDER_LINK_HERE) |
-| **LinkedIn** | [Connect with me](YOUR_LINKEDIN_LINK_HERE) |
+| **LinkedIn** | [Connect with me](www.linkedin.com/in/bandarurajesh-) |
 | **Dataset** | Telco Customer Churn (`WA_Fn-UseC_-Telco-Customer-Churn.csv`) |
 | **Final model** | AdaBoost with Decision Tree (depth 4) base estimators |
 | **Tech stack** | Python, pandas, scikit-learn, imbalanced-learn, Flask, Gunicorn, HTML/CSS |
