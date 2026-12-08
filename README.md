@@ -4,7 +4,7 @@ A machine learning web application that predicts whether a telecom customer is l
 
 | | |
 |---|---|
-| **Live demo** | [Open the app](YOUR_RENDER_LINK_HERE) |
+| **Live demo** | [Open the app](https://customer-churn-prediction-2d2f.onrender.com) |
 | **LinkedIn** | [Connect with me](https://www.linkedin.com/in/bandarurajesh-) |
 | **Dataset** | Telco Customer Churn (`WA_Fn-UseC_-Telco-Customer-Churn.csv`) |
 | **Final model** | AdaBoost with Decision Tree (depth 4) base estimators |
@@ -345,5 +345,5 @@ Make sure `model.pkl` and `scaler.pkl` are included in the push. If you add a `.
 
 **Rajesh**
 
-- LinkedIn: [YOUR_LINKEDIN_LINK_HERE](YOUR_LINKEDIN_LINK_HERE)
-- Live demo: [YOUR_RENDER_LINK_HERE](YOUR_RENDER_LINK_HERE)
+- LinkedIn: [YOUR_LINKEDIN_LINK_HERE](https://www.linkedin.com/in/bandarurajesh-)
+- Live demo: [YOUR_RENDER_LINK_HERE](https://customer-churn-prediction-2d2f.onrender.com)
