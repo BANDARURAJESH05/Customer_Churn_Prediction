@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Customer Churn Prediction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6558e8;
+    --dark: #20243a;
+    --muted: #7b8195;
+    --border: #e7e9f2;
+    --background: #f5f6fc;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background */
+
+.background-circle {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.35;
+    z-index: -1;
+    animation: float 8s infinite alternate ease-in-out;
+}
+
+.circle-one {
+    background: #aaa0ff;
+    top: -100px;
+    left: -100px;
+}
+
+.circle-two {
+    background: #83d9ed;
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    from { transform: translate(0, 0); }
+    to { transform: translate(50px, 40px); }
+}
+
+/* Header */
+
+header {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 25px 25px;
+    animation: slideDown 0.8s ease;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #6558e8, #9c72f5);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 23px;
+    box-shadow: 0 7px 20px #6558e844;
+}
+
+.logo h1 {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.logo p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.status {
+    background: #e5f8ef;
+    color: #16865b;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #22bd7b;
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.3; }
+}
+
+.intro {
+    margin-top: 35px;
+}
+
+.intro h2 {
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.intro p {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* Main layout */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 25px 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 25px;
+    align-items: start;
+}
+
+@media(max-width: 850px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Form card */
+
+.form-card, .result-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 8px 35px #25294a08;
+}
+
+.form-card {
+    padding: 28px;
+    animation: slideUp 0.8s ease;
+}
+
+fieldset {
+    border: none;
+    margin-bottom: 30px;
+    min-width: 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.section-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eeecff;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.section-heading h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #464b61;
+}
+
+input, select {
+    width: 100%;
+    margin-top: 8px;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #e2e5ef;
+    border-radius: 10px;
+    background: #fafbff;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--dark);
+    outline: none;
+    transition: 0.3s;
+}
+
+input:hover, select:hover {
+    border-color: #b5adf8;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px #6558e815;
+}
+
+select:disabled {
+    background: #eeeeF4;
+    color: #9699a6;
+    cursor: not-allowed;
+}
+
+small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+/* Buttons */
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+button {
+    height: 49px;
+    border-radius: 11px;
+    border: none;
+    padding: 0 25px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.predict-btn {
+    flex: 1;
+    color: white;
+    background: linear-gradient(135deg, #6558e8, #8872f3);
+    box-shadow: 0 7px 18px #6558e83b;
+}
+
+.predict-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px #6558e850;
+}
+
+.reset-btn {
+    color: #555a70;
+    background: #f0f1f7;
+}
+
+.reset-btn:hover {
+    background: #e4e5ef;
+}
+
+/* Result card */
+
+.result-card {
+    padding: 25px;
+    position: sticky;
+    top: 20px;
+    animation: slideUp 1s ease;
+}
+
+@media(max-width: 850px) {
+    .result-card {
+        position: static;
+    }
+}
+
+.result-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.result-heading h3 {
+    font-size: 17px;
+}
+
+.result-heading span {
+    font-size: 21px;
+}
+
+.result-content {
+    text-align: center;
+    padding: 30px 5px 15px;
+}
+
+.result-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.score {
+    font-size: 65px;
+    font-weight: 800;
+    letter-spacing: -3px;
+    margin: 15px 0;
+    animation: pop 0.6s ease;
+}
+
+.score span {
+    font-size: 25px;
+}
+
+.leave {
+    color: #ed626f;
+}
+
+.stay {
+    color: #19a77b;
+}
+
+/* Progress bar */
+
+.meter {
+    height: 11px;
+    background: #edf0f6;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0 10px;
+}
+
+.meter-fill {
+    height: 100%;
+    border-radius: 20px;
+    animation: fillBar 1.2s ease;
+}
+
+.meter-fill.leave {
+    background: linear-gradient(90deg, #ff9b91, #e94e68);
+}
+
+.meter-fill.stay {
+    background: linear-gradient(90deg, #6ee2b3, #159d76);
+}
+
+@keyframes fillBar {
+    from { width: 0; }
+}
+
+.scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* Verdict */
+
+.verdict {
+    margin-top: 25px;
+    padding: 17px 12px;
+    border-radius: 13px;
+    font-size: 15px;
+    font-weight: 700;
+    animation: pop 0.6s ease;
+}
+
+.verdict.leave {
+    background: #fff0f0;
+    color: #d94d5c;
+}
+
+.verdict.stay {
+    background: #eafaf3;
+    color: #13845f;
+}
+
+.verdict small {
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.empty-state {
+    padding: 40px 5px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: floatIcon 3s infinite ease-in-out;
+}
+
+.empty-state h4 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.error {
+    color: #d94d5c;
+    background: #fff0f0;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer strong {
+    color: var(--primary);
+}
+
+/* Animations */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes floatIcon {
+    50% { transform: translateY(-8px); }
+}
+
+@media(max-width: 550px) {
+    header {
+        padding: 25px 17px;
+    }
+
+    main {
+        padding: 10px 15px 30px;
+    }
+
+    .form-card {
+        padding: 20px 16px;
+    }
+
+    .input-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .logo h1 {
+        font-size: 19px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .predict-btn, .reset-btn {
+        width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-circle circle-one"></div>
+<div class="background-circle circle-two"></div>
+
+<header>
+    <div class="header-content">
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <div>
+                <h1>Churn<span style="color:#6558e8">Sense</span></h1>
+                <p>AI-Powered Customer Analytics</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <span></span> Prediction System Ready
+        </div>
+    </div>
+
+    <div class="intro">
+        <h2>Customer Churn Prediction</h2>
+        <p>Understand your customers better. Predict customer behavior with machine learning.</p>
+    </div>
+</header>
+
+<main>
+
+<form id="churnForm" class="form-card" method="POST" action="/">
+
+    <!-- Customer details -->
+
+    <fieldset>
+        <div class="section-heading">
+            <div class="section-icon">👤</div>
+            <div>
+                <h3>Customer Details</h3>
+                <p>Basic customer information</p>
+            </div>
+        </div>
+
+        <div class="input-grid">
+
+            <label>Gender
+                <select name="gender">
+                    <option>Female</option>
+                    <option>Male</option>
+                </select>
+            </label>
+
+            <label>Senior Citizen
+                <select name="SeniorCitizen">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </label>
+
+            <label>Partner
+                <select name="Partner">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </label>
+
+            <label>Dependents
+                <select name="Dependents">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </label>
+
+            <label>Tenure (Months)
+                <input type="number" name="tenure"
+                       min="0" max="100" step="1"
+                       value="12" required>
+            </label>
+
+        </div>
+    </fieldset>
+
+    <!-- Services -->
+
+    <fieldset>
+        <div class="section-heading">
+            <div class="section-icon">📡</div>
+            <div>
+                <h3>Services Information</h3>
+                <p>Customer subscribed services</p>
+            </div>
+        </div>
+
+        <div class="input-grid">
+
+            <label>Phone Service
+                <select name="PhoneService" id="PhoneService">
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+            </label>
+
+            <label>Multiple Lines
+                <select name="MultipleLines" id="MultipleLines">
+                    <option>No</option>
+                    <option>Yes</option>
+                    <option>No phone service</option>
+                </select>
+            </label>
+
+            <label>Internet Service
+                <select name="InternetService" id="InternetService">
+                    <option>DSL</option>
+                    <option>Fiber optic</option>
+                    <option>No</option>
+                </select>
+            </label>
+
+            <label>Online Security
+                <select name="OnlineSecurity" class="net">
+                    <option>No</option>
+                    <option>Yes</option>
+                    <option>No internet service</option>
+                </select>
+            </label>
+
+            <label>Online Backup
+                <select name="OnlineBackup" class="net">
+                    <option>No</option>
+                    <option>Yes</option>
+                    <option>No internet service</option>
+                </select>
+            </label>
+
+            <label>Device Protection
+                <select name="DeviceProtection" class="net">
+                    <option>No</option>
+                    <option>Yes</option>
+                    <option>No internet service</option>
+                </select>
+            </label>
+
+            <label>Tech Support
+                <select name="TechSupport" class="net">
+                    <option>No</option>
+                    <option>Yes</option>
+                    <option>No internet service</option>
+                </select>
+            </label>
+
+            <label>Streaming TV
+                <select name="StreamingTV" class="net">
+                    <option>No</option>
+                    <option>Yes</option>
+                    <option>No internet service</option>
+                </select>
+            </label>
+
+            <label>Streaming Movies
+                <select name="StreamingMovies" class="net">
+                    <option>No</option>
+                    <option>Yes</option>
+                    <option>No internet service</option>
+                </select>
+            </label>
+
+        </div>
+    </fieldset>
+
+    <!-- Billing -->
+
+    <fieldset>
+        <div class="section-heading">
+            <div class="section-icon">💳</div>
+            <div>
+                <h3>Contract & Billing</h3>
+                <p>Payment and billing information</p>
+            </div>
+        </div>
+
+        <div class="input-grid">
+
+            <label>Contract
+                <select name="Contract">
+                    <option>Month-to-month</option>
+                    <option>One year</option>
+                    <option>Two year</option>
+                </select>
+            </label>
+
+            <label>Paperless Billing
+                <select name="PaperlessBilling">
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+            </label>
+
+            <label>Payment Method
+                <select name="PaymentMethod">
+                    <option>Electronic check</option>
+                    <option>Mailed check</option>
+                    <option>Bank transfer (automatic)</option>
+                    <option>Credit card (automatic)</option>
+                </select>
+            </label>
+
+            <label>Monthly Charges
+                <input type="number" name="MonthlyCharges"
+                       min="0" step="0.01" value="70" required>
+            </label>
+
+            <label>Total Charges
+                <input type="number" name="TotalCharges"
+                       min="0" step="0.01" placeholder="Enter total charges">
+                <small>Leave blank to calculate automatically.</small>
+            </label>
+
+        </div>
+    </fieldset>
+
+    <div class="actions">
+        <button type="submit" class="predict-btn" id="predictBtn">
+            ✦ &nbsp; Predict Customer Churn
+        </button>
+
+        <button type="button" class="reset-btn"
+                onclick="window.location.href='/'">
+            Reset
+        </button>
+    </div>
+
+</form>
+
+<!-- Prediction Result -->
+
+<aside class="result-card" aria-live="polite">
+
+    <div class="result-heading">
+        <span>📊</span>
+        <h3>Prediction Result</h3>
+    </div>
+
+    {% if error %}
+
+        <div class="result-content">
+            <p class="error">{{ error }}</p>
+        </div>
+
+    {% elif prediction %}
+
+        {% set tone = 'leave' if prediction == 'Likely to leave' else 'stay' %}
+
+        <div class="result-content">
+
+            <p class="result-label">CHURN PROBABILITY</p>
+
+            <div class="score {{ tone }}">
+                {{ probability }}<span>%</span>
+            </div>
+
+            <div class="meter">
+                <div class="meter-fill {{ tone }}"
+                     style="width:{{ probability }}%">
+                </div>
+            </div>
+
+            <div class="scale">
+                <span>0%</span>
+                <span>50%</span>
+                <span>100%</span>
+            </div>
+
+            <div class="verdict {{ tone }}">
+                {% if prediction == 'Likely to leave' %}
+                    ⚠️ {{ prediction }}
+                    <small>Customer may discontinue the service. Consider retention strategies.</small>
+                {% else %}
+                    ✓ {{ prediction }}
+                    <small>Customer is likely to continue the service. Maintain customer satisfaction.</small>
+                {% endif %}
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">🔮</div>
+            <h4>Waiting for Prediction</h4>
+            <p>Enter customer information and click the prediction button to view the churn probability.</p>
+        </div>
+
+    {% endif %}
+
+</aside>
+
+</main>
+
+<footer>
+    Customer Churn Prediction System
+    <br><br>
+    Developed with ❤️ by <strong>Rajesh</strong>
+</footer>
+
+<script>
+
+const form = document.getElementById("churnForm");
+
+const phone = document.getElementById("PhoneService");
+const lines = document.getElementById("MultipleLines");
+
+const internet = document.getElementById("InternetService");
+
+const addons = document.querySelectorAll(".net");
+
+// Restore submitted values
+const saved = {{ saved | tojson }};
+
+Object.keys(saved).forEach(name => {
+    const element = form.elements[name];
+
+    if (element) {
+        element.value = saved[name];
+    }
+});
+
+// Automatically update dependent fields
+function updateFields() {
+
+    if (phone.value === "No") {
+
+        lines.value = "No phone service";
+        lines.disabled = true;
+
+    } else {
+
+        if (lines.value === "No phone service") {
+            lines.value = "No";
+        }
+
+        lines.disabled = false;
+    }
+
+    Array.from(lines.options).forEach(option => {
+        if (option.value === "No phone service") {
+            option.hidden = phone.value !== "No";
+        }
+    });
+
+    addons.forEach(select => {
+
+        if (internet.value === "No") {
+
+            select.value = "No internet service";
+            select.disabled = true;
+
+        } else {
+
+            if (select.value === "No internet service") {
+                select.value = "No";
+            }
+
+            select.disabled = false;
+        }
+    });
+}
+
+phone.addEventListener("change", updateFields);
+internet.addEventListener("change", updateFields);
+
+updateFields();
+
+// Enable disabled fields before form submission
+form.addEventListener("submit", function() {
+
+    lines.disabled = false;
+
+    addons.forEach(select => {
+        select.disabled = false;
+    });
+
+    const button = document.getElementById("predictBtn");
+
+    button.innerHTML = "⏳ &nbsp; Predicting...";
+    button.style.opacity = "0.8";
+});
+
+</script>
+
+</body>
+</html>
